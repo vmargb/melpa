@@ -118,21 +118,15 @@ ifdef DOCKER_MELPA_CHANNEL
 MELPA_CHANNEL = $(DOCKER_MELPA_CHANNEL)
 endif
 
-ifndef MELPA_CHANNEL
-PKGDIR  := packages
-HTMLDIR := html
-CHANNEL_CONFIG := "()"
+MELPA_CHANNEL ?= unstable
 
-else ifeq ($(MELPA_CHANNEL), unstable)
+ifeq ($(MELPA_CHANNEL), unstable)
 PKGDIR  := packages
 HTMLDIR := html
 CHANNEL_CONFIG := "(progn\
   (setq package-build-stable nil)\
-  (setq package-build-all-publishable t)\
-  (setq package-build-build-function\
-        'package-build--build-multi-file-package)\
-  (setq package-build-snapshot-version-functions\
-        '(package-build-timestamp-version))\
+  (setq package-build-build-function 'package-build--build-multi-file-package)\
+  (setq package-build-snapshot-version-functions '(package-build-timestamp-version))\
   (setq package-build-badge-data '(\"melpa\" \"\#922793\")))"
 
 else ifeq ($(MELPA_CHANNEL), stable)
@@ -141,10 +135,8 @@ HTMLDIR := html-stable
 CHANNEL_CONFIG := "(progn\
   (setq package-build-stable t)\
   (setq package-build-all-publishable nil)\
-  (setq package-build-build-function\
-        'package-build--build-multi-file-package)\
-  (setq package-build-release-version-functions\
-        '(package-build-tag-version))\
+  (setq package-build-build-function 'package-build--build-multi-file-package)\
+  (setq package-build-release-version-functions '(package-build-tag-version))\
   (setq package-build-badge-data '(\"melpa stable\" \"\#3e999f\")))"
 
 else ifeq ($(MELPA_CHANNEL), snapshot)
@@ -154,12 +146,6 @@ PKGDIR  := packages-snapshot
 HTMLDIR := html-snapshot
 CHANNEL_CONFIG := "(progn\
   (setq package-build-stable nil)\
-  (setq package-build-all-publishable t)\
-  (setq package-build-snapshot-version-functions\
-        '(package-build-release+count-version))\
-  (setq package-build-release-version-functions\
-        '(package-build-tag-version\
-          package-build-header-version))\
   (setq package-build-badge-data '(\"snapshot\" \"\#30a14e\")))"
 
 else ifeq ($(MELPA_CHANNEL), release)
@@ -169,13 +155,6 @@ PKGDIR  := packages-release
 HTMLDIR := html-release
 CHANNEL_CONFIG := "(progn\
   (setq package-build-stable t)\
-  (setq package-build-all-publishable t)\
-  (setq package-build-snapshot-version-functions\
-        '(package-build-release+count-version))\
-  (setq package-build-release-version-functions\
-        '(package-build-tag-version\
-          package-build-header-version\
-          package-build-fallback-count-version))\
   (setq package-build-badge-data '(\"release\" \"\#9be9a8\")))"
 
 else
@@ -184,7 +163,7 @@ endif
 
 # You probably don't want to change this.
 LOCATION_CONFIG ?= "(progn\
-  (setq package-build--melpa-base \"$(TOP)/\")\
+  (setq package-build-directory \"$(TOP)/\")\
   (setq package-build-working-dir \"$(TOP)/$(WORKDIR)/\")\
   (setq package-build-archive-dir \"$(TOP)/$(PKGDIR)/\")\
   (setq package-build-recipes-dir \"$(TOP)/$(RCPDIR)/\"))"

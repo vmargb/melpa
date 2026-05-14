@@ -28,7 +28,7 @@
   `(let* ((package-build-verbose nil)
           (package-build--inhibit-fetch 'strict)
           (package-build--inhibit-checkout t)
-          (package-build-stable nil)
+          (package-build-releases nil)
           (package-build-snapshot-version-functions
            (list #'package-build-release+count-version))
           (package-build-release-version-functions
@@ -84,8 +84,8 @@
                   (git "update-ref" "refs/remotes/origin/main" "main"))
                 (build ()
                   (when verbose
-                    (message "Building from %s/working/%s/pkg"
-                             package-build--melpa-base num))
+                    (message "Building from %s/%s/pkg"
+                             package-build-working-dir num))
                   (package-build-archive "pkg" t))
                 (check (version commit &optional silent)
                   (when (zerop (call-process "git" nil t nil
